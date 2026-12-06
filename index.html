@@ -1,1 +1,236 @@
-<h1>Xirosterni Panigiri</h1>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My School Project</title>
+
+  <style>
+    @font-face {
+  font-family: chrisoma; /* set name */
+  src: url("https://ioannisanastasakis14-hash.github.io/chrisoma.otf"); /* url of the font */
+}
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: chrisoma;
+      color: #333;
+    }
+
+    /* Navigation */
+    nav {
+      background: #a10000;
+      color: white;
+      padding: 20px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+    }
+
+    .nav-links a:hover {
+      color: #9dc5e8;
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 28px;
+      background: none;
+      border: none;
+      color: white;
+      cursor: pointer;
+    }
+
+    /* Banner */
+    .banner {
+      min-height: 450px;
+      background:
+        linear-gradient(rgba(0,0,0,0.5),
+                        rgba(0,0,0,0.5)),
+        url("banner3.jpg")
+        
+        center/cover no-repeat;
+
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: #ffffff;
+      text-shadow: 0 0 10px #6100009d;
+      
+      padding: 30px;
+    }
+
+    .banner h1 {
+      font-size: 60px;
+      margin-bottom: 15px;
+      
+    }
+
+    .banner p {
+      font-size: 18px;
+      margin-bottom: 25px;
+    }
+
+    .bannerhp{
+        background-color: bisque;
+    }
+
+    .banner button {
+      background: #ffffff;
+      color: #172D46;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    /* Content */
+    .content {
+      padding: 60px 8%;
+      text-align: center;
+    }
+
+    .content h2 {
+      margin-bottom: 20px;
+      color: #172D46;
+    }
+
+    .content p {
+      line-height: 1.7;
+      max-width: 650px;
+      margin: auto;
+    }
+
+    /* Footer */
+    footer {
+      background: #172D46;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    /* Responsive navigation */
+    @media (max-width: 768px) {
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        background: #172D46;
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+        gap: 20px;
+        z-index: 10;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .banner {
+        min-height: 350px;
+      }
+
+      .banner h1 {
+        font-size: 30px;
+        color:brown;
+    
+      }
+
+     
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="logo">Ομάδα Ιστορίας 3ου ΓΕ.Λ. Χανίων</div>
+
+    <button class="menu-toggle"
+      aria-label="Toggle navigation"
+      aria-expanded="false"
+      onclick="toggleMenu()">☰</button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Αρχική</a></li>
+      <li><a href="#about">CFF</a></li>
+      <li><a href="#services">3ο ΓΕ.Λ. Χανίων</a></li>
+     <!-- <li><a href="#contact">Contact</a></li>-->
+    </ul>
+  </nav>
+<div class="bannerhp">
+  <section class="banner" id="home">
+    <h1>Ο Τεκές των Μεβλεβί Δερβίσηδων στα Χανιά</h1>
+    <!--<p>Ομάδα Ιστορίας 3ου Γενικού Λυκείου Χανίων</p>-->
+    <!--<button onclick="location.href='#about'">
+      Learn More
+    </button>-->
+  </section>
+  </div>
+
+  <section class="content" id="about">
+    <h2>About Us</h2>
+    <p>
+      Welcome to our website! This is a placeholder
+      section where we can add information about our
+      project, our ideas and what we want to present.
+    </p>
+  </section>
+
+  <section class="content" id="services">
+    <h2>Our Services</h2>
+    <p>
+      Add your project information and content here.
+    </p>
+  </section>
+
+  <footer id="contact">
+    <p>Copyright © 3ο Γενικό Λύκειο Χανίων</p>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      const menu = document.getElementById("navLinks");
+      const button = document.querySelector(".menu-toggle");
+
+      menu.classList.toggle("active");
+
+      button.setAttribute(
+        "aria-expanded",
+        menu.classList.contains("active")
+      );
+    }
+  </script>
+
+</body>
+</html>

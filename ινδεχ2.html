@@ -1,0 +1,388 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Blog</title>
+
+<style>
+
+/* GENERAL SETTINGS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+@font-face {
+  font-family: chrisoma; /* set name */
+  src: url('https://ioannisanastasakis14-hash.github.io/chrisoma.otf'); /* url of the font */
+}
+
+
+body {
+    font-family: Arial, sans-serif;
+    color: #333;
+
+    /* Repeating tiled background */
+    background-image: url("pattern mild.jpg");
+    background-repeat: repeat;
+}
+
+/* ENTIRE WEBSITE */
+
+.site-wrapper {
+    width: 50%;
+    min-height: 100vh;
+    margin: 0 auto;
+    background: #eeeeee;
+    margin-top: 10px;
+    border-style:solid;
+    border-color: #a10000;
+    border-width:1px;
+}
+
+/* NAVIGATION */
+
+nav {
+    background: white;
+    color: #a10000;
+    padding: 2px 5%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+    
+}
+
+.nav-links a {
+    color: #a10000;
+    text-decoration: none;
+}
+
+.nav-links a:hover {
+    color: #a10000;
+    text-decoration:underline;
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: #a10000;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* BLOG HEADER */
+
+header {
+    padding: 40px 5%;
+    background: #f5f5f5;
+    border-bottom: 1px solid #ddd;
+    color:aliceblue;
+font-family:chrisoma;
+    background-image:
+    linear-gradient(rgba(0, 0, 0, 0), #a1000080),
+    url('banner4.jpg');
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+header h1 {
+    color: aliceblue;
+    font-size:45px;
+    margin-bottom: 10px;
+    
+  
+     text-shadow:
+       3px 3px 0 #000,
+     -1px -1px 0 #000,  
+      1px -1px 0 #000,
+      -1px 1px 0 #000,
+       1px 1px 0 #000;
+}
+
+/* MAIN CONTENT */
+
+.container {
+    width: 90%;
+    margin: 30px auto;
+}
+
+/* BLOG POSTS */
+
+.post {
+    background: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border: 1px solid #ddd;
+}
+
+.post img {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.post h2 {
+    color: #172D46;
+    margin-bottom: 10px;
+}
+
+.post small {
+    color: #888;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.post p {
+    line-height: 1.7;
+}
+
+.read-more {
+    display: inline-block;
+    margin-top: 15px;
+    color: #34566D;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* FOOTER */
+
+footer {
+    background: #a10000;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+}
+
+.periex{
+        font-family:arial;
+        color:black;
+        text-decoration: none;
+        list-style:none;
+        padding:3px;
+        background-color:#eeeeee;
+        font-size:20px;
+    }
+    .periex a {text-decoration:none;padding:3px;margin:3px;color:#a10000;}
+    .periex li{border:solid;border-color:#a10000;border-width:1px;}
+    .periex {color:#a10000;}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+    .site-wrapper {
+        width: 100%;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+        gap: 20px;
+        z-index: 10;
+        border-color:#a10000;
+        border:solid;
+        border-width:1px;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    header {
+        padding: 30px 5%;
+    }
+
+    .container {
+        width: 95%;
+    }
+
+
+    
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="site-wrapper">
+
+    <!-- NAVIGATION -->
+
+    <nav>
+
+        <div class="logo">Ομάδα Ιστορίας 3ου ΓΕ.Λ. Χανίων</div>
+
+        <button class="menu-toggle"
+            aria-label="Toggle navigation"
+            aria-expanded="false"
+            onclick="toggleMenu()"><h3 style="font-size:15px; font-family:chrisoma;font-weight: 100;">Μενού</h3> <img src="mevlevi.jpg"></button>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Αρχική</a></li>
+            <li><a href="#articles">Ιστοσελίδα 3ου ΓΕ.Λ. Χανίων</a></li>
+            <li><a href="#about">Επικοινωνία</a></li>
+            <!--<li><a href="#contact">Contact</a></li>-->
+        </ul>
+
+    </nav>
+
+    <!-- BLOG HEADER -->
+
+    <header id="home">
+
+        <h1>Ο Τεκές των Μεβλεβήδων στα Χανιά</h1>
+
+        <!--<p>Ταξιδεύοντας στο παρελθόν των Χανίων...</p>-->
+
+    </header>
+
+    <!-- BLOG CONTENT -->
+
+    <div class="container" id="articles">
+
+        <main>
+
+
+            <h2 style="font-family: chrisoma;color:#a10000;">Περιεχόμενα</h2>
+            <ul class="periex">
+                <li>><a href="">"Έλα να σου μιλήσω για τον τόπο μου..."</a></li>
+                <li>><a href="">Η φυσιογνωμία του project</a></li>
+                <li>><a href="">Ιστορική έρευνα</a></li>
+                <li>><a href="">Φωτογραφικό υλικό</a></li>
+                <li>><a href="">Πηγές αρχειακού υλικού</a></li>
+            </ul>
+            <!-- FIRST POST -->
+
+            <article class="post">
+
+                <img
+                    src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=900"
+                    alt="Desk with notebook and laptop">
+
+                <h2>My First Blog Post</h2>
+
+                <small>December 6, 2026 | 5 min read</small>
+
+                <p>
+                    Welcome to my blog! This is a placeholder
+                    for your first article. You can write about
+                    anything you like and share your thoughts
+                    with your readers.
+                </p>
+
+                <a href="#" class="read-more">
+                    Read More →
+                </a>
+
+            </article>
+
+            <!-- SECOND POST -->
+
+            <article class="post">
+
+                <h2>A New Beginning</h2>
+
+                <small>December 5, 2026 | 3 min read</small>
+
+                <p>
+                    Every new project starts with an idea.
+                    This is another example of a blog article.
+                    Replace this text with your own content.
+                </p>
+
+                <a href="#" class="read-more">
+                    Read More →
+                </a>
+
+            </article>
+
+            <!-- THIRD POST -->
+
+            <article class="post">
+
+                <h2>My Thoughts</h2>
+
+                <small>December 4, 2026 | 4 min read</small>
+
+                <p>
+                    This is another placeholder article.
+                    Add your own text, images and ideas here.
+                </p>
+
+                <a href="#" class="read-more">
+                    Read More →
+                </a>
+
+            </article>
+
+        </main>
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <footer id="contact">
+
+        <p>© 2026 My Blog. All rights reserved.</p>
+
+    </footer>
+
+</div>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+function toggleMenu() {
+
+    const menu = document.getElementById("navLinks");
+    const button = document.querySelector(".menu-toggle");
+
+    menu.classList.toggle("active");
+
+    button.setAttribute(
+        "aria-expanded",
+        menu.classList.contains("active")
+    );
+
+}
+
+</script>
+
+</body>
+</html>

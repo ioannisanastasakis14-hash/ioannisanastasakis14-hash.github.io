@@ -1,236 +1,826 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="el">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My School Project</title>
 
-  <style>
-    @font-face {
-  font-family: chrisoma; /* set name */
-  src: url("https://ioannisanastasakis14-hash.github.io/chrisoma.otf"); /* url of the font */
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Ο Τεκές των Μεβλεβήδων στα Χανιά</title>
+
+<link rel="icon" type="image/x-icon" href="mevlevi.jpg">
+
+<style>
+
+/* GENERAL SETTINGS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
 
-    body {
-      font-family: chrisoma;
-      color: #333;
-    }
+@font-face {
+    font-family: chrisoma;
+    src: url('https://ioannisanastasakis14-hash.github.io/chrisoma.otf');
+}
 
-    /* Navigation */
-    nav {
-      background: #a10000;
-      color: white;
-      padding: 20px 8%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+body {
+    font-family: Arial, sans-serif;
+    color: #333;
+    background-image: url("pattern mild.jpg");
+    background-repeat: repeat;
+}
+.visit-link {
+    display: inline-block !important;
+    width: 100px;
+    height:100px;
+    background-image: url("visit.jpg");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    vertical-align: middle;
+    
+}
+/* ENTIRE WEBSITE */
 
-    .logo {
-      font-size: 22px;
-      font-weight: bold;
-    }
+.site-wrapper {
+    width: 50%;
+    min-height: 100vh;
+    margin: 10px auto 0;
+    background: #eeeeee;
+    border: 1px solid #a10000;
+}
 
-    .nav-links {
-      display: flex;
-      gap: 25px;
-      list-style: none;
-    }
+/* NAVIGATION */
 
-    .nav-links a {
-      color: white;
-      text-decoration: none;
-    }
+nav {
+    background: white;
+    color: #a10000;
+    padding: 2px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
 
-    .nav-links a:hover {
-      color: #9dc5e8;
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: #a10000;
+    text-decoration: none;
+}
+
+.nav-links a:hover {
+    text-decoration: underline;
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: #a10000;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* BLOG HEADER */
+
+header {
+    padding: 40px 5%;
+    background-color: #f5f5f5;
+    border-bottom: 1px solid #ddd;
+    font-family: chrisoma;
+
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0), #a1000080),
+        url('banner4.jpg');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+header h1 {
+    color: aliceblue;
+    font-size: 45px;
+    margin-bottom: 10px;
+
+    text-shadow:
+        3px 3px 0 #000,
+        -1px -1px 0 #000,
+        1px -1px 0 #000,
+        -1px 1px 0 #000,
+        1px 1px 0 #000;
+}
+
+/* MAIN CONTENT */
+
+.container {
+    width: 90%;
+    margin: 30px auto;
+}
+
+main {
+    overflow: hidden;
+}
+
+/* TABLE OF CONTENTS */
+
+.contents-title {
+    font-family: chrisoma;
+    color: #a10000;
+    margin-bottom: 10px;
+}
+
+.periex {
+    float: left;
+    width: 50%;
+    font-family: Arial, sans-serif;
+    color: #a10000;
+    list-style: none;
+    padding: 3px;
+    background-color: #eeeeee;
+    font-size: 20px;
+    margin: 0 15px 15px 0;
+}
+
+.periex li {
+    border: 1px solid #a10000;
+    margin-bottom: 3px;
+}
+
+.periex a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    text-decoration: none;
+    padding: 3px;
+    margin: 3px;
+    color: #a10000;
+}
+
+.periex a:hover {
+    background-image: url("pattern mild.jpg");
+    color: #a10000;
+    text-decoration: none;
+}
+
+/* ACTIVE LINK */
+
+.periex a.active {
+    background-image: url("pattern mild.jpg");
+    color: #a10000;
+    font-weight:bolder;
+}
+
+.lnki {
+    display: none;
+    width: 115px;
+    object-fit: contain;
+    margin-left: 8px;
+}
+
+.periex a.active .lnki {
+    display: block;
+}
+
+/* BLOG POSTS */
+
+.post {
+    background: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border: 1px solid #ddd;
+}
+
+.post img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.post h1 {
+    font-family: chrisoma;
+}
+
+.post h2 {
+    color: #172D46;
+    margin-bottom: 10px;
+}
+
+.post small {
+    color: #888;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.post p {
+    line-height: 1.7;
+}
+
+.post.is-hidden {
+    display: none;
+}
+
+/* STUDENT TABLE */
+
+.arxidiv {
+    display: inline-block;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.arxidiv table {
+    border-collapse: collapse;
+}
+
+.arxidiv table,
+.arxidiv th,
+.arxidiv td {
+    border: 1px solid #a10000;
+}
+
+.arxidiv th {
+    font-family: chrisoma;
+    font-size: 20px;
+}
+
+.arxidiv td {
+    font-family: Arial, sans-serif;
+    font-size: 20px;
+    padding: 5px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #a10000;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+    font-family: chrisoma;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+    .site-wrapper {
+        width: 100%;
+        margin-top: 0;
     }
 
     .menu-toggle {
-      display: none;
-      font-size: 28px;
-      background: none;
-      border: none;
-      color: white;
-      cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
     }
 
-    /* Banner */
-    .banner {
-      min-height: 450px;
-      background:
-        linear-gradient(rgba(0,0,0,0.5),
-                        rgba(0,0,0,0.5)),
-        url("banner3.jpg")
-        
-        center/cover no-repeat;
-
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      color: #ffffff;
-      text-shadow: 0 0 10px #6100009d;
-      
-      padding: 30px;
+    .menu-toggle img {
+        width: 28px;
+        height: 28px;
+        object-fit: contain;
     }
 
-    .banner h1 {
-      font-size: 60px;
-      margin-bottom: 15px;
-      
-    }
-
-    .banner p {
-      font-size: 18px;
-      margin-bottom: 25px;
-    }
-
-    .bannerhp{
-        background-color: bisque;
-    }
-
-    .banner button {
-      background: #ffffff;
-      color: #172D46;
-      border: none;
-      padding: 12px 25px;
-      border-radius: 4px;
-      cursor: pointer;
-    }
-
-    /* Content */
-    .content {
-      padding: 60px 8%;
-      text-align: center;
-    }
-
-    .content h2 {
-      margin-bottom: 20px;
-      color: #172D46;
-    }
-
-    .content p {
-      line-height: 1.7;
-      max-width: 650px;
-      margin: auto;
-    }
-
-    /* Footer */
-    footer {
-      background: #172D46;
-      color: white;
-      text-align: center;
-      padding: 20px;
-    }
-
-    /* Responsive navigation */
-    @media (max-width: 768px) {
-
-      .menu-toggle {
-        display: block;
-      }
-
-      .nav-links {
+    .nav-links {
         display: none;
         position: absolute;
         top: 65px;
         left: 0;
         width: 100%;
-        background: #172D46;
+        background: white;
         flex-direction: column;
         text-align: center;
         padding: 20px;
         gap: 20px;
         z-index: 10;
-      }
-
-      .nav-links.active {
-        display: flex;
-      }
-
-      .banner {
-        min-height: 350px;
-      }
-
-      .banner h1 {
-        font-size: 30px;
-        color:brown;
-    
-      }
-
-     
+        border: 1px solid #a10000;
     }
-  </style>
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    header {
+        padding: 30px 5%;
+    }
+
+    header h1 {
+        font-size: 32px;
+    }
+
+    .container {
+        width: 95%;
+    }
+
+    .periex {
+        float: none;
+        width: 100%;
+        margin: 0 0 20px 0;
+    }
+
+    .post {
+        padding: 15px;
+    }
+
+    .arxidiv {
+        width: 100%;
+    }
+
+}
+
+</style>
+
 </head>
 
 <body>
 
-  <nav>
-    <div class="logo">Ομάδα Ιστορίας 3ου ΓΕ.Λ. Χανίων</div>
+<div class="site-wrapper">
 
-    <button class="menu-toggle"
-      aria-label="Toggle navigation"
-      aria-expanded="false"
-      onclick="toggleMenu()">☰</button>
+    <!-- NAVIGATION -->
 
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#home">Αρχική</a></li>
-      <li><a href="#about">CFF</a></li>
-      <li><a href="#services">3ο ΓΕ.Λ. Χανίων</a></li>
-     <!-- <li><a href="#contact">Contact</a></li>-->
-    </ul>
-  </nav>
-<div class="bannerhp">
-  <section class="banner" id="home">
-    <h1>Ο Τεκές των Μεβλεβί Δερβίσηδων στα Χανιά</h1>
-    <!--<p>Ομάδα Ιστορίας 3ου Γενικού Λυκείου Χανίων</p>-->
-    <!--<button onclick="location.href='#about'">
-      Learn More
-    </button>-->
-  </section>
-  </div>
+    <nav>
 
-  <section class="content" id="about">
-    <h2>About Us</h2>
-    <p>
-      Welcome to our website! This is a placeholder
-      section where we can add information about our
-      project, our ideas and what we want to present.
-    </p>
-  </section>
+        <div class="logo">
+            Ομάδα Ιστορίας 3ου ΓΕ.Λ. Χανίων
+        </div>
 
-  <section class="content" id="services">
-    <h2>Our Services</h2>
-    <p>
-      Add your project information and content here.
-    </p>
-  </section>
+        <button class="menu-toggle"
+            aria-label="Toggle navigation"
+            aria-expanded="false"
+            onclick="toggleMenu()">
 
-  <footer id="contact">
-    <p>Copyright © 3ο Γενικό Λύκειο Χανίων</p>
-  </footer>
+            <h3 style="font-size:15px; font-family:chrisoma; font-weight:100;">
+                Μενού
+            </h3>
 
-  <script>
-    function toggleMenu() {
-      const menu = document.getElementById("navLinks");
-      const button = document.querySelector(".menu-toggle");
+            <img src="mevlevi.jpg" alt="">
 
-      menu.classList.toggle("active");
+        </button>
 
-      button.setAttribute(
+        <ul class="nav-links" id="navLinks">
+
+            <li><a href="#">Αρχική</a></li>
+
+            <li>
+                <a href="https://3lykchan.blogspot.com">
+                    Ιστοσελίδα 3ου ΓΕ.Λ. Χανίων
+                </a>
+            </li>
+
+            <li><a href="epikoinonia.html">Επικοινωνία</a></li>
+
+        </ul>
+
+    </nav>
+
+
+    <!-- BLOG HEADER -->
+
+    <header id="home">
+
+        <h1>Ο Τεκές των Μεβλεβήδων στα Χανιά</h1>
+
+    </header>
+
+
+    <!-- BLOG CONTENT -->
+
+    <div class="container" id="articles">
+
+        <main>
+
+            <!-- TABLE OF CONTENTS -->
+
+            <h2 class="contents-title">Περιεχόμενα</h2>
+
+            <ul class="periex">
+
+                <li>
+                    <a href="#arxiki" data-page-link="arxiki">
+
+                        <span>Αρχική Σελίδα</span>
+
+                        <img class="lnki" src="point.png" alt="">
+
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#ela-na-sou-milhsw"
+                       data-page-link="ela-na-sou-milhsw">
+
+                        <span>Έλα να σου μιλήσω για τον τόπο μου... [Βίντεο]</span>
+
+                        <img class="lnki" src="point.png" alt="">
+
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#istoriki-erevna"
+                       data-page-link="istoriki-erevna">
+
+                        <span>Ιστορική έρευνα</span>
+
+                        <img class="lnki" src="point.png" alt="">
+
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#piges" data-page-link="piges">
+
+                        <span>Πηγές αρχειακού υλικού - Ευχαριστίες</span>
+
+                        <img class="lnki" src="point.png" alt="">
+
+                    </a>
+                </li>
+
+                <li>
+                    <a href="synenteyxeis.html"
+                       data-page-link="synentefxeis">
+
+                        <span>Συνεντεύξεις</span>
+
+                        <img class="lnki" src="point.png" alt="">
+
+                    </a>
+                </li>
+
+                <li>
+                    <a href="fotografiko-yliko.html"
+                       data-page-link="fotografiko-yliko">
+
+                        <span>Φωτογραφικό υλικό</span>
+
+                        <img class="lnki" src="point.png" alt="">
+
+                    </a>
+                </li>
+
+            </ul>
+
+
+            <!-- FIRST POST: HOME -->
+
+            <article class="post" id="arxiki">
+
+                <h1>Καλωσήλθατε</h1>
+
+                <br>
+
+                <h2 style="font-family:Arial;">
+
+                    Σε αυτή την ιστοσελίδα παρατίθεται το υλικό που συλλέξαμε ως Ομάδα Ιστορίας 3ου ΓΕ.Λ. Χανίων, στα πλαίσια της δημιουργίας ενός βίντεο - project, το οποίο ερευνά τον Τεκέ των Μεβλεβήδων στα Χανιά.
+
+                    Τα σημερινά κτήρια του Παραρτήματος Προστασίας Παιδιών και Νέων Χανίων κάποτε φιλοξενούσαν τους Δερβίσηδες του τάγματος των Μεβλεβί, ενώ το οικόπεδο στο οποίο αργότερα χτίστηκε το 3ο ΓΕ.Λ. Χανίων καλλιεργούνταν, και μαζί με τις γύρω εκτάσεις αποτελούσαν τους κήπους του Τεκέ.
+
+                    Σκοπός αυτού του project είναι να αναδείξει πώς ένας τόπος μπορεί να διατηρεί τη μνήμη και τη βαθύτερη ταυτότητά του, ακόμη κι όταν η χρήση του αλλάζει ριζικά. Γιατί, παρά τις αλλαγές που επιφέρει ο χρόνος, ένας τόπος εξακολουθεί να κουβαλά την ιστορία του.
+
+                </h2>
+
+                <br>
+
+                <div class="arxidiv">
+
+                    <h1 style="font-family:chrisoma;font-size:25px;">
+                        Μαθητές που συμμετείχαν
+                    </h1>
+
+                    <table>
+
+                        <tr>
+                            <td>Μοντάζ / Ιστοσελίδα</td>
+                            <td>Γιάννης Αναστασάκης, Πίραντον Γιουντιάο</td>
+                        </tr>
+
+                        <tr>
+                            <td>Αφήγηση</td>
+                            <td>Ελίσα Τσάνα</td>
+                        </tr>
+
+                        <tr>
+                            <td>Εικονοληψία</td>
+                            <td>Παύλος Τσιβουράκης, Ματθαίος Καμαλεδάκης, Παύλος Σοφιανός, Λόλα Μπόικα, Γιώργος Τσουράκης, Άγγελος Μπάμι, Άλεξ Τσολλάκου</td>
+                        </tr>
+
+                        <tr>
+                            <td>Ιστορική Έρευνα</td>
+                            <td>Χριστίνα Βαϊδάκη, Λουσιάνα Μαλάι, Λυδία Αργυρίου, Ηλίας Δεληογλάνης, Ανδριάννα Κουκάκη, Στέφανος Κοτρωνάκης, Ηλίας Κυριακίδης, Χάρης Στριλιγκάς, Παύλος Τσιβουράκης, Έφη Κουτσογιαννάκη, Δημήτρης Χριστινάκης, Ελεωνόρα Ραλλάκη, Τόνια Καραμπινάκη, Ματίνα Φουφουδάκη</td>
+                        </tr>
+
+                        <tr>
+                            <td>Μουσικολογική Έρευνα</td>
+                            <td>Ηλίας Θάνος, Γιώργος Τσωλάκης, Ραφαέλα Πραματιώτη, Νεφέλη Βούλγαρη, Κωνσταντίνα Παπαπάνου, Σεΐτι Ειρήνη, Ναταλία Πρίφτη, Μαριλένα Μπαδογιάννη</td>
+                        </tr>
+
+                        <tr>
+                            <td>Συνεντεύξεις</td>
+                            <td>Ηλίας Θάνος, Άγγελος Μπάμι, Γιώργος Τσωλάκης, Χριστίνα Βαϊδάκη, Τόνια Καραμπινάκη, Ματίνα Φουφουδάκη, Ηλίας Δεληογλάνης, Ελίσα Τσάνα</td>
+                        </tr>
+
+                    </table>
+
+                </div>
+
+            </article>
+
+
+            <!-- SECOND POST: VIDEO -->
+
+            <article class="post is-hidden" id="ela-na-sou-milhsw">
+
+                 <p style="font-family:chrisoma;"><h1 style="font-family:chrisoma;">Έλα να σου μιλήσω για τον τόπο μου...</h1><br><h2 style="font-family:arial;">Το 3ο ΓΕ.Λ. Χανίων συμμετείχε στο  4ο μαθητικό συνέδριο τοπικής ιστορίας "'Ελα να σου μιλήσω για τον τόπο μου...", δημιουργώντας ένα βίντεο πολυδιάστατο. Στο βίντεο μέσα από συνεντεύξεις, έρευνα και μελέτη τεκμηρίων, προσπαθούμε να ανακαλύψουμε την σύνδεση μεταξύ του σχολείου μας και του Τεκέ των Μεβλεβήδων</h2></p>
+
+                 <div class="arxidiv">
+
+                <a href = "https://youtu.be/pEsPAOIhK4g" style="font-size:20px;text-decoration:none;" target="_blank">Παρακολουθήστε στο YouTube</a><br>
+                <hr style="color:#a10000;width:100%;"><br>
+
+                <iframe width="1498" height="843" src="https://www.youtube.com/embed/pEsPAOIhK4g" title="Συμμετοχή Ομάδας Ιστορίας 3ου ΓΕ.Λ. Χανίων // Έλα να σου μιλήσω για τον τόπο μου..." frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+
+
+            </article>
+
+
+            <!-- THIRD POST: HISTORICAL RESEARCH -->
+
+            <article class="post is-hidden" id="istoriki-erevna">
+
+                <h2>Ιστορική έρευνα</h2>
+
+                <!-- Βάλε εδώ την ιστορική έρευνα -->
+
+            </article>
+
+
+            <!-- FOURTH POST: SOURCES -->
+
+            <article class="post is-hidden" id="piges">
+
+                <p style="font-family:chrisoma;"><h1 style="font-family:chrisoma;">Πηγές Αρχειακού Υλικού - Ευχαριστίες</h1><br><h2 style="font-family:arial;">Ευχαριστούμε θερμά τόσο τους δημόσιους φορείς που μας έδωσαν πρόσβαση στα τεκμήρια που διαχειρίζονται, όσο και τους ανθρώπους που, είτε λόγω της επαγγελματικής τους ιδιότητας, είτε από προσωπικό ενδιαφέρον συνέβαλαν στην συγκέντρωση του πολύτιμου <a href="fotografiko-yliko.html">υλικού</a> που έφτασε στα χέρια μας.</h2></p>
+
+            <div class="arxidiv">
+
+               <table>
+                <tr><th style="width:100%;">Ευχαριστούμε για την συνεισφορά τους</th></tr>
+                <tr>
+                    <td>Χρήστος Φραδέλλος, Θεολόγος</td>
+                    <td><a href="https://www.politeianet.gr/el/products/9786185058401-p-xrhstos-fradellos-CAPTAINBOOK-GR-islamikes-adelfothtes-sthn-tourkokratoumenh-krhth">"Ισλαμικές αδελφότητες στην τουρκοκρατούμενη Κρήτη"</a></td>  
+                </tr>
+                <tr>
+                    <td>Στέλλα Αλιγιζάκη, Ιστορικός</td>
+                    <td></td>  
+                </tr>
+                <tr>
+                    <td>Μαρίνος Σαρηγιάννης, Ιστορικός, Δ/ντής Ι.Μ.Σ. <a href="https://ims.forth.gr/el/profile/view?id=37"><img src="visit.jpg"></a></td>
+                    <td><a href="synenteyxeis.html#marinos-sarigiannis">[Συνέντευξη]</a></td>  
+                </tr>
+                <tr>
+                    <td>Ιωάννης Σπυρόπουλος, Ιστορικός, Ερευνητής Ι.Μ.Σ. <a href="https://ims.forth.gr/el/profile/view?id=38"><img src="visit.jpg"></a></td>
+                    <td></td>  
+                </tr>
+                <tr>
+                    <td>Ross Daly, Μουσικός <a href="https://labyrinthmusic.gr/"><img src="visit.jpg"></a></td>
+                    <td><a href="synenteyxeis.html#ross-daly">[Συνέντευξη]</a>, Μουσική Επένδυση</td>  
+                </tr>
+                <tr>
+                    <td>Κωνσταντίνος Φουρναράκης, Ιστορικός, Προϊστάμενος Ιστορικού Αρχείου Κρήτης</td>
+                    <td><a href="synenteyxeis.html#konstantinos-fournarakis">[Συνέντευξη]</a></td>  
+                </tr>
+               
+               </table>
+                <br>
+
+
+               <table style="width:100%;">
+    <tr><th>Πηγές Υλικού</th></tr>
+
+    <tr>
+        <td>
+            Ιστορικό Αρχείο Κρήτης
+            <a href="https://crete-archives.blogspot.com/" class="visit-link" aria-label="Επίσκεψη"></a>
+        </td>
+    </tr>
+
+    <tr>
+        <td>
+            Δημοτική Βιβλιοθήκη Χανίων
+            <a href="https://repository.librarychania.gr/fotografies/" class="visit-link" aria-label="Επίσκεψη"></a>
+        </td>
+    </tr>
+
+    <tr>
+        <td>
+            Αρχειομνήμων
+            <a href="http://arxeiomnimon.gak.gr/search/index.html" class="visit-link" aria-label="Επίσκεψη"></a>
+        </td>
+    </tr>
+
+    <tr>
+        <td>
+            Wikimedia Commons
+            <a href="https://commons.wikimedia.org/wiki/Main_Page" class="visit-link" aria-label="Επίσκεψη"></a>
+        </td>
+    </tr>
+</table>
+                <br>
+
+               <table style="width:100%;">
+                <tr><th>Υπεύθυνες Καθηγήτριες</th></tr>
+                <tr>
+                    <td>Στέλα Λεπίδα, ΠΕ02 Φιλόλογος</td>
+                  
+                </tr>
+                <tr>
+                    <td>Αργυρώ Γουμενάκη, ΠΕ02 Φιλόλογος</td>
+                    
+                </tr>
+                <tr>
+                    <td>Μαρία Φλουρή, ΠΕ02 Φιλόλογος, Δ/ντρια 3ου ΓΕ.Λ. Χανίων</td>
+                      
+                </tr>
+                
+                
+               </table>
+            </div>
+
+            </article>
+
+
+            <!-- FIFTH POST: INTERVIEWS -->
+
+            <article class="post is-hidden" id="synentefxeis">
+
+                <h2>Συνεντεύξεις</h2>
+
+                <!-- Βάλε εδώ τις συνεντεύξεις -->
+
+            </article>
+
+
+            <!-- SIXTH POST: PHOTOGRAPHS -->
+
+            <article class="post is-hidden" id="fotografiko-yliko">
+
+                <h2>Φωτογραφικό υλικό</h2>
+
+                <!-- Βάλε εδώ το φωτογραφικό υλικό -->
+
+            </article>
+
+
+        </main>
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <footer id="contact">
+
+        <p>Copyright © 2026 3ο ΓΕ.Λ. Χανίων</p>
+
+    </footer>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// MOBILE MENU
+
+function toggleMenu() {
+
+    const menu = document.getElementById("navLinks");
+    const button = document.querySelector(".menu-toggle");
+
+    menu.classList.toggle("active");
+
+    button.setAttribute(
         "aria-expanded",
         menu.classList.contains("active")
-      );
+    );
+
+}
+
+
+// PAGE NAVIGATION
+
+const pageIds = [
+    "arxiki",
+    "ela-na-sou-milhsw",
+    "istoriki-erevna",
+    "piges",
+    "synentefxeis",
+    "fotografiko-yliko"
+];
+
+
+function showPage() {
+
+    let pageId = window.location.hash.substring(1);
+
+    // DEFAULT PAGE
+
+    if (!pageId || !pageIds.includes(pageId)) {
+
+        pageId = "arxiki";
+
+        // Correct invalid or empty URL
+        if (window.location.hash !== "#arxiki") {
+            history.replaceState(null, "", "#arxiki");
+        }
+
     }
-  </script>
+
+
+    // SHOW THE CORRECT ARTICLE
+
+    document.querySelectorAll(".post").forEach(article => {
+
+        article.classList.toggle(
+            "is-hidden",
+            article.id !== pageId
+        );
+
+    });
+
+
+    // ACTIVATE THE CORRECT LINK
+
+    document.querySelectorAll("[data-page-link]").forEach(link => {
+
+        const isActive = link.dataset.pageLink === pageId;
+
+        link.classList.toggle("active", isActive);
+
+        if (isActive) {
+
+            link.setAttribute("aria-current", "page");
+
+        } else {
+
+            link.removeAttribute("aria-current");
+
+        }
+
+    });
+
+}
+
+
+// CLOSE MOBILE MENU WHEN A CONTENTS LINK IS CLICKED
+
+document.querySelectorAll("[data-page-link]").forEach(link => {
+
+    link.addEventListener("click", () => {
+
+        const menu = document.getElementById("navLinks");
+        const button = document.querySelector(".menu-toggle");
+
+        menu.classList.remove("active");
+
+        button.setAttribute("aria-expanded", "false");
+
+    });
+
+});
+
+
+// UPDATE WHEN THE HASH CHANGES
+
+window.addEventListener("hashchange", showPage);
+
+
+// INITIALIZE WHEN THE DOCUMENT LOADS
+
+window.addEventListener("DOMContentLoaded", showPage);
+
+
+// INITIAL EXECUTION
+
+showPage();
+
+</script>
 
 </body>
 </html>

@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="el">
 
@@ -35,23 +36,12 @@
             background-repeat: repeat;
         }
 
-        .visit-link {
-            display: inline-block;
-            width: 100px;
-            height: 100px;
-            background-image: url("visit.jpg");
-            background-size: contain;
-            background-repeat: no-repeat;
-            background-position: center;
-            vertical-align: middle;
-        }
-
         /* ENTIRE WEBSITE */
 
         .site-wrapper {
-            width: 50%;
+            width: 60%;
             min-height: 100vh;
-            margin: 10px auto 0;
+            margin: 20px auto 0;
             background: #eeeeee;
             border: 1px solid #a10000;
         }
@@ -106,7 +96,7 @@
             font-family: chrisoma;
 
             background-image:
-                linear-gradient(rgba(0, 0, 0, 0), #a1000080),
+                linear-gradient(rgba(0, 0, 0, 0), #a10000d3),
                 url("banner4.jpg");
 
             background-size: cover;
@@ -135,10 +125,19 @@
         }
 
         main {
-            overflow: hidden;
+            display: grid;
+            grid-template-columns: 30% 1fr;
+            gap: 20px;
+            align-items: start;
         }
 
         /* TABLE OF CONTENTS */
+
+        .sidebar {
+            min-width: 0;
+            position: sticky;
+            top: 20px;
+        }
 
         .contents-title {
             font-family: chrisoma;
@@ -147,21 +146,33 @@
         }
 
         .periex {
-            float: left;
-            width: 50%;
+            width: 100%;
             font-family: chrisoma;
             color: #a10000;
             list-style: none;
             padding: 3px;
-            background-color: #eeeeee;
+            /*background: linear-gradient(0deg, #a100004d, #eee);*/
+            border: solid 3px #a10000;
             font-size: 20px;
-            margin: 0 15px 15px 0;
+            margin: 0;
         }
 
         .periex li {
             border: 1px solid #a10000;
             margin-bottom: 3px;
         }
+
+        table tr:nth-child(odd) {
+    background-color: #cccccc6b;
+}
+
+table tr:nth-child(even) {
+    background-color: #ffcccc77;
+}
+table th {
+    background-color: #a10000;
+    color: white;
+}
 
         .periex a {
             display: flex;
@@ -179,20 +190,13 @@
             text-decoration: none;
         }
 
-        /* ACTIVE LINK */
-
-        .periex a.active {
-            background-image: url("pattern mild.jpg");
-            color: #a10000;
-            font-weight: bolder;
-        }
         .periex a.active {
             background-image: url("pattern mild.jpg");
             color: #a10000;
             font-weight: bolder;
             pointer-events: none;
             cursor: default;
-}
+        }
 
         .lnki {
             display: none;
@@ -205,10 +209,15 @@
             display: block;
         }
 
-        /* BLOG POSTS */
+        /* ARTICLES AREA */
+
+        .articles-area {
+            min-width: 0;
+        }
 
         .post {
             background: white;
+            width: 100%;
             padding: 25px;
             margin-bottom: 25px;
             border: 1px solid #ddd;
@@ -278,16 +287,31 @@
         .video-container {
             position: relative;
             width: 100%;
+            max-width: 900px;
+            margin: 20px auto;
             aspect-ratio: 16 / 9;
         }
 
         .video-container iframe {
             position: absolute;
+            top: 0;
+            left: 0;
             width: 100%;
             height: 100%;
             border: 0;
-            top: 0;
-            left: 0;
+        }
+
+        /* VISIT LINK */
+
+        .visit-link {
+            display: inline-block;
+            width: 100px;
+            height: 100px;
+            background-image: url("visit.jpg");
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            vertical-align: middle;
         }
 
         /* FOOTER */
@@ -300,24 +324,6 @@
             margin-top: 40px;
             font-family: chrisoma;
         }
-
-.video-container {
-    position: relative;
-    width: 100%;
-    max-width: 900px;
-    margin: 20px auto;
-    aspect-ratio: 16 / 9;
-}
-
-.video-container iframe {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    border: 0;
-}
-
 
         /* RESPONSIVE DESIGN */
 
@@ -375,10 +381,17 @@
                 width: 95%;
             }
 
+            main {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .sidebar {
+                position: static;
+            }
+
             .periex {
-                float: none;
                 width: 100%;
-                margin: 0 0 20px 0;
             }
 
             .post {
@@ -389,7 +402,6 @@
             .arxidiv {
                 width: 100%;
             }
-
         }
 
     </style>
@@ -451,374 +463,387 @@
 
     <!-- BLOG CONTENT -->
 
-    <div class="container" id="articles">
+    <div class="container">
 
         <main>
 
-            <!-- TABLE OF CONTENTS -->
-
-            <h2 class="contents-title">Περιεχόμενα</h2>
-
-            <ul class="periex">
-
-                <li>
-                    <a href="#arxiki" data-page-link="arxiki">
-                        <span>Αρχική Σελίδα</span>
-                        <img class="lnki" src="point.png" alt="">
-                    </a>
-                </li>
+            <!-- SIDEBAR: TABLE OF CONTENTS -->
 
-                <li>
-                    <a href="#ela-na-sou-milhsw"
-                       data-page-link="ela-na-sou-milhsw">
-                        <span>Έλα να σου μιλήσω για τον τόπο μου... [Βίντεο]</span>
-                        <img class="lnki" src="point.png" alt="">
-                    </a>
-                </li>
+            <aside class="sidebar">
 
-                <li>
-                    <a href="#istoriki-erevna"
-                       data-page-link="istoriki-erevna">
-                        <span>Ιστορική έρευνα</span>
-                        <img class="lnki" src="point.png" alt="">
-                    </a>
-                </li>
+                
 
-                <li>
-                    <a href="#piges" data-page-link="piges">
-                        <span>Πηγές αρχειακού υλικού - Ευχαριστίες</span>
-                        <img class="lnki" src="point.png" alt="">
-                    </a>
-                </li>
+                <ul class="periex">
+                    <h2 class="contents-title">Περιεχόμενα</h2>
+                    <li>
+                        <a href="#arxiki" data-page-link="arxiki">
+                            <span>Αρχική Σελίδα</span>
+                            <img class="lnki" src="point.png" alt="">
+                        </a>
+                    </li>
 
-                <li>
-                    <a href="synenteyxeis.html">
-                        <span>Συνεντεύξεις</span>
-                        <img class="lnki" src="point.png" alt="">
-                    </a>
-                </li>
+                    <li>
+                        <a href="#ela-na-sou-milhsw"
+                           data-page-link="ela-na-sou-milhsw">
+                            <span>Έλα να σου μιλήσω για τον τόπο μου... [Βίντεο]</span>
+                            <img class="lnki" src="point.png" alt="">
+                        </a>
+                    </li>
 
-                <li>
-                    <a href="fotografiko-yliko.html">
-                        <span>Φωτογραφικό υλικό</span>
-                        <img class="lnki" src="point.png" alt="">
-                    </a>
-                </li>
+                    <li>
+                        <a href="#istoriki-erevna"
+                           data-page-link="istoriki-erevna">
+                            <span>Ιστορική έρευνα</span>
+                            <img class="lnki" src="point.png" alt="">
+                        </a>
+                    </li>
 
-            </ul>
+                    <li>
+                        <a href="#piges" data-page-link="piges">
+                            <span>Πηγές αρχειακού υλικού - Ευχαριστίες</span>
+                            <img class="lnki" src="point.png" alt="">
+                        </a>
+                    </li>
 
+                    <li>
+                        <a href="synenteyxeis.html">
+                            <span>Συνεντεύξεις</span>
+                            <img class="lnki" src="point.png" alt="">
+                        </a>
+                    </li>
 
-            <!-- FIRST POST: HOME -->
+                    <li>
+                        <a href="fotografiko-yliko.html">
+                            <span>Φωτογραφικό υλικό</span>
+                            <img class="lnki" src="point.png" alt="">
+                        </a>
+                    </li>
 
-            
-<!-- FIRST POST: HOME -->
-<article class="post" id="arxiki">
+                </ul>
 
-    <h1>Καλωσήλθατε</h1>
+            </aside>
 
-    <h2 style="font-family:chrisoma;">
-        Σε αυτή την ιστοσελίδα παρατίθεται το υλικό που συλλέξαμε ως Ομάδα Ιστορίας 3ου ΓΕ.Λ. Χανίων, στα πλαίσια της δημιουργίας ενός βίντεο - project, το οποίο ερευνά τον Τεκέ των Μεβλεβήδων στα Χανιά.
 
-        Τα σημερινά κτήρια του Παραρτήματος Προστασίας Παιδιών και Νέων Χανίων κάποτε φιλοξενούσαν τους Δερβίσηδες του τάγματος των Μεβλεβί, ενώ το οικόπεδο στο οποίο αργότερα χτίστηκε το 3ο ΓΕ.Λ. Χανίων καλλιεργούνταν, και μαζί με τις γύρω εκτάσεις αποτελούσαν τους κήπους του Τεκέ.
+            <!-- ARTICLES AREA -->
 
-        Σκοπός αυτού του project είναι να αναδείξει πώς ένας τόπος μπορεί να διατηρεί τη μνήμη και τη βαθύτερη ταυτότητά του, ακόμη κι όταν η χρήση του αλλάζει ριζικά. Γιατί, παρά τις αλλαγές που επιφέρει ο χρόνος, ένας τόπος εξακολουθεί να κουβαλά την ιστορία του.
-    </h2>
+            <section class="articles-area">
 
-    <div class="arxidiv">
 
-        <h1 style="font-family:chrisoma;font-size:25px;">
-            Μαθητές που συμμετείχαν
-        </h1>
+                <!-- FIRST POST: HOME -->
 
-        <table>
+                <article class="post" id="arxiki">
 
-            <tr>
-                <td>Μοντάζ / Ιστοσελίδα</td>
-                <td>Γιάννης Αναστασάκης, Πίραντον Γιουντιάο</td>
-            </tr>
+                    <h1>Καλωσήλθατε</h1>
 
-            <tr>
-                <td>Αφήγηση</td>
-                <td>Ελίσα Τσάνα</td>
-            </tr>
+                    <h2 style="font-family:chrisoma;">
 
-            <tr>
-                <td>Εικονοληψία</td>
-                <td>Παύλος Τσιβουράκης, Ματθαίος Καμαλεδάκης, Παύλος Σοφιανός, Λόλα Μπόικα, Γιώργος Τσουράκης, Άγγελος Μπάμι, Άλεξ Τσολλάκου</td>
-            </tr>
+                        Σε αυτή την ιστοσελίδα παρατίθεται το υλικό που συλλέξαμε ως Ομάδα Ιστορίας 3ου ΓΕ.Λ. Χανίων, στα πλαίσια της δημιουργίας ενός βίντεο - project, το οποίο ερευνά τον Τεκέ των Μεβλεβήδων στα Χανιά.
 
-            <tr>
-                <td>Ιστορική Έρευνα</td>
-                <td>Χριστίνα Βαϊδάκη, Λουσιάνα Μαλάι, Λυδία Αργυρίου, Ηλίας Δεληογλάνης, Ανδριάννα Κουκάκη, Στέφανος Κοτρωνάκης, Ηλίας Κυριακίδης, Χάρης Στριλιγκάς, Παύλος Τσιβουράκης, Έφη Κουτσογιαννάκη, Δημήτρης Χριστινάκης, Ελεωνόρα Ραλλάκη, Τόνια Καραμπινάκη, Ματίνα Φουφουδάκη</td>
-            </tr>
+                        Τα σημερινά κτήρια του Παραρτήματος Προστασίας Παιδιών και Νέων Χανίων κάποτε φιλοξενούσαν τους Δερβίσηδες του τάγματος των Μεβλεβί, ενώ το οικόπεδο στο οποίο αργότερα χτίστηκε το 3ο ΓΕ.Λ. Χανίων καλλιεργούνταν, και μαζί με τις γύρω εκτάσεις αποτελούσαν τους κήπους του Τεκέ.
 
-            <tr>
-                <td>Μουσικολογική Έρευνα</td>
-                <td>Ηλίας Θάνος, Γιώργος Τσωλάκης, Ραφαέλα Πραματιώτη, Νεφέλη Βούλγαρη, Κωνσταντίνα Παπαπάνου, Σεΐτι Ειρήνη, Ναταλία Πρίφτη, Μαριλένα Μπαδογιάννη</td>
-            </tr>
+                        Σκοπός αυτού του project είναι να αναδείξει πώς ένας τόπος μπορεί να διατηρεί τη μνήμη και τη βαθύτερη ταυτότητά του, ακόμη κι όταν η χρήση του αλλάζει ριζικά. Γιατί, παρά τις αλλαγές που επιφέρει ο χρόνος, ένας τόπος εξακολουθεί να κουβαλά την ιστορία του.
 
-            <tr>
-                <td>Συνεντεύξεις</td>
-                <td>Ηλίας Θάνος, Άγγελος Μπάμι, Γιώργος Τσωλάκης, Χριστίνα Βαϊδάκη, Τόνια Καραμπινάκη, Ματίνα Φουφουδάκη, Ηλίας Δεληογλάνης, Ελίσα Τσάνα</td>
-            </tr>
+                    </h2>
 
-        </table>
+                    <div class="arxidiv">
 
-    </div>
+                        <h1 style="font-family:chrisoma;font-size:25px;">
+                            Μαθητές που συμμετείχαν
+                        </h1>
 
-</article>
+                        <table>
 
+                            <tr>
+                                <td>Μοντάζ / Ιστοσελίδα</td>
+                                <td>Γιάννης Αναστασάκης, Πίραντον Γιουντιάο</td>
+                            </tr>
 
-<!-- SECOND POST: VIDEO -->
-<article class="post is-hidden" id="ela-na-sou-milhsw">
+                            <tr>
+                                <td>Αφήγηση</td>
+                                <td>Ελίσα Τσάνα</td>
+                            </tr>
 
-    <h1 style="font-family:chrisoma;">
-        Έλα να σου μιλήσω για τον τόπο μου...
-    </h1>
+                            <tr>
+                                <td>Εικονοληψία</td>
+                                <td>Παύλος Τσιβουράκης, Ματθαίος Καμαλεδάκης, Παύλος Σοφιανός, Λόλα Μπόικα, Γιώργος Τσουράκης, Άγγελος Μπάμι, Άλεξ Τσολλάκου</td>
+                            </tr>
 
-    <h2 style="font-family:chrisoma;">
-        Το 3ο ΓΕ.Λ. Χανίων συμμετείχε στο 4ο μαθητικό συνέδριο τοπικής ιστορίας "Έλα να σου μιλήσω για τον τόπο μου...", δημιουργώντας ένα βίντεο πολυδιάστατο. Στο βίντεο μέσα από συνεντεύξεις, έρευνα και μελέτη τεκμηρίων, προσπαθούμε να ανακαλύψουμε την σύνδεση μεταξύ του σχολείου μας και του Τεκέ των Μεβλεβήδων.
-    </h2>
+                            <tr>
+                                <td>Ιστορική Έρευνα</td>
+                                <td>Χριστίνα Βαϊδάκη, Λουσιάνα Μαλάι, Λυδία Αργυρίου, Ηλίας Δεληογλάνης, Ανδριάννα Κουκάκη, Στέφανος Κοτρωνάκης, Ηλίας Κυριακίδης, Χάρης Στριλιγκάς, Παύλος Τσιβουράκης, Έφη Κουτσογιαννάκη, Δημήτρης Χριστινάκης, Ελεωνόρα Ραλλάκη, Τόνια Καραμπινάκη, Ματίνα Φουφουδάκη</td>
+                            </tr>
 
-    <br>
+                            <tr>
+                                <td>Μουσικολογική Έρευνα</td>
+                                <td>Ηλίας Θάνος, Γιώργος Τσωλάκης, Ραφαέλα Πραματιώτη, Νεφέλη Βούλγαρη, Κωνσταντίνα Παπαπάνου, Σεΐτι Ειρήνη, Ναταλία Πρίφτη, Μαριλένα Μπαδογιάννη</td>
+                            </tr>
 
-    <a href="https://youtu.be/pEsPAOIhK4g"
-       style="font-size:20px;text-decoration:none;padding:5px;background:linear-gradient(to bottom, #a100008f, transparent);border:solid;border-color:#a10000;border-width:1px;color:black;"
-       target="_blank"
-       rel="noopener noreferrer">
+                            <tr>
+                                <td>Συνεντεύξεις</td>
+                                <td>Ηλίας Θάνος, Άγγελος Μπάμι, Γιώργος Τσωλάκης, Χριστίνα Βαϊδάκη, Τόνια Καραμπινάκη, Ματίνα Φουφουδάκη, Ηλίας Δεληογλάνης, Ελίσα Τσάνα</td>
+                            </tr>
 
-        Παρακολουθήστε στο YouTube
+                        </table>
 
-    </a>
+                    </div>
 
-    <br><br>
+                </article>
 
-    <div class="video-container">
 
-        <iframe
-            src="https://www.youtube.com/embed/pEsPAOIhK4g"
-            title="Συμμετοχή Ομάδας Ιστορίας 3ου ΓΕ.Λ. Χανίων // Έλα να σου μιλήσω για τον τόπο μου..."
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen>
-        </iframe>
+                <!-- SECOND POST: VIDEO -->
 
-    </div>
+                <article class="post is-hidden" id="ela-na-sou-milhsw">
 
-    <div class="arxidiv">
+                    <h1 style="font-family:chrisoma;">
+                        Έλα να σου μιλήσω για τον τόπο μου...
+                    </h1>
 
-        <br>
+                    <h2 style="font-family:chrisoma;">
 
-        <hr style="color:#a10000;width:100%;">
+                        Το 3ο ΓΕ.Λ. Χανίων συμμετείχε στο 4ο μαθητικό συνέδριο τοπικής ιστορίας "Έλα να σου μιλήσω για τον τόπο μου...", δημιουργώντας ένα βίντεο πολυδιάστατο. Στο βίντεο μέσα από συνεντεύξεις, έρευνα και μελέτη τεκμηρίων, προσπαθούμε να ανακαλύψουμε την σύνδεση μεταξύ του σχολείου μας και του Τεκέ των Μεβλεβήδων.
 
-        <br>
-
-    </div>
-
-</article>
-
-
-
-            <!-- THIRD POST: HISTORICAL RESEARCH -->
-
-            <article class="post is-hidden" id="istoriki-erevna">
-
-                <h2>Ιστορική έρευνα</h2>
-
-                <!-- Βάλε εδώ την ιστορική έρευνα -->
-
-            </article>
-
-
-            <!-- FOURTH POST: SOURCES -->
-
-            <article class="post is-hidden" id="piges">
-
-                <h1 style="font-family:chrisoma;">
-                    Πηγές Αρχειακού Υλικού - Ευχαριστίες
-                </h1>
-
-                <br>
-
-                <h2 style="font-family:chrisoma;">
-
-                    Ευχαριστούμε θερμά τόσο τους δημόσιους φορείς που μας έδωσαν πρόσβαση στα τεκμήρια που διαχειρίζονται, όσο και τους ανθρώπους που, είτε λόγω της επαγγελματικής τους ιδιότητας, είτε από προσωπικό ενδιαφέρον συνέβαλαν στην συγκέντρωση του πολύτιμου
-                    <a href="fotografiko-yliko.html">υλικού</a>
-                    που έφτασε στα χέρια μας.
-
-                </h2>
-
-                <div class="arxidiv">
-
-                    <table>
-
-                        <tr>
-                            <th colspan="2">Ευχαριστούμε για την συνεισφορά τους</th>
-                        </tr>
-
-                        <tr>
-                            <td>Χρήστος Φραδέλλος, Θεολόγος</td>
-                            <td>
-                                <a href="https://www.politeianet.gr/el/products/9786185058401-p-xrhstos-fradellos-CAPTAINBOOK-GR-islamikes-adelfothtes-sthn-tourkokratoumenh-krhth">
-                                    "Ισλαμικές αδελφότητες στην τουρκοκρατούμενη Κρήτη"
-                                </a>
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>Στέλλα Αλιγιζάκη, Ιστορικός</td>
-                            <td></td>
-                        </tr>
-
-                        <tr>
-                            <td>
-                                Μαρίνος Σαρηγιάννης, Ιστορικός, Δ/ντής Ι.Μ.Σ.
-                                <a href="https://ims.forth.gr/el/profile/view?id=37">
-                                    <img src="visit.jpg" alt="Επίσκεψη">
-                                </a>
-                            </td>
-                            <td>
-                                <a href="synenteyxeis.html#marinos-sarigiannis">
-                                    [Συνέντευξη]
-                                </a>
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>
-                                Ιωάννης Σπυρόπουλος, Ιστορικός, Ερευνητής Ι.Μ.Σ.
-                                <a href="https://ims.forth.gr/el/profile/view?id=38">
-                                    <img src="visit.jpg" alt="Επίσκεψη">
-                                </a>
-                            </td>
-                            <td></td>
-                        </tr>
-
-                        <tr>
-                            <td>
-                                Ross Daly, Μουσικός
-                                <a href="https://labyrinthmusic.gr/">
-                                    <img src="visit.jpg" alt="Επίσκεψη">
-                                </a>
-                            </td>
-                            <td>
-                                <a href="synenteyxeis.html#ross-daly">
-                                    [Συνέντευξη]
-                                </a>, Μουσική Επένδυση
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>
-                                Κωνσταντίνος Φουρναράκης, Ιστορικός, Προϊστάμενος Ιστορικού Αρχείου Κρήτης
-                            </td>
-                            <td>
-                                <a href="synenteyxeis.html#konstantinos-fournarakis">
-                                    [Συνέντευξη]
-                                </a>
-                            </td>
-                        </tr>
-
-                    </table>
+                    </h2>
 
                     <br>
 
-                    <table style="width:100%;">
+                    <a href="https://youtu.be/pEsPAOIhK4g"
+                       style="font-size:20px;text-decoration:none;padding:5px;background:linear-gradient(to bottom, #a100008f, transparent);border:solid;border-color:#a10000;border-width:1px;color:black;"
+                       target="_blank"
+                       rel="noopener noreferrer">
 
-                        <tr>
-                            <th>Πηγές Υλικού</th>
-                        </tr>
+                        Παρακολουθήστε στο YouTube
 
-                        <tr>
-                            <td>
-                                Ιστορικό Αρχείο Κρήτης
-                                <a href="https://crete-archives.blogspot.com/"
-                                   class="visit-link"
-                                   aria-label="Επίσκεψη">
-                                </a>
-                            </td>
-                        </tr>
+                    </a>
 
-                        <tr>
-                            <td>
-                                Δημοτική Βιβλιοθήκη Χανίων
-                                <a href="https://repository.librarychania.gr/fotografies/"
-                                   class="visit-link"
-                                   aria-label="Επίσκεψη">
-                                </a>
-                            </td>
-                        </tr>
+                    <br><br>
 
-                        <tr>
-                            <td>
-                                Αρχειομνήμων
-                                <a href="http://arxeiomnimon.gak.gr/search/index.html"
-                                   class="visit-link"
-                                   aria-label="Επίσκεψη">
-                                </a>
-                            </td>
-                        </tr>
+                    <div class="video-container">
 
-                        <tr>
-                            <td>
-                                Wikimedia Commons
-                                <a href="https://commons.wikimedia.org/wiki/Main_Page"
-                                   class="visit-link"
-                                   aria-label="Επίσκεψη">
-                                </a>
-                            </td>
-                        </tr>
+                        <iframe
+                            src="https://www.youtube.com/embed/pEsPAOIhK4g"
+                            title="Συμμετοχή Ομάδας Ιστορίας 3ου ΓΕ.Λ. Χανίων // Έλα να σου μιλήσω για τον τόπο μου..."
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            allowfullscreen>
+                        </iframe>
 
-                    </table>
+                    </div>
+
+                    <div class="arxidiv">
+
+                        <br>
+                        <hr style="color:#a10000;width:100%;">
+                        <br>
+
+                    </div>
+
+                </article>
+
+
+                <!-- THIRD POST: HISTORICAL RESEARCH -->
+
+                <article class="post is-hidden" id="istoriki-erevna">
+
+                    <h2>Ιστορική έρευνα</h2>
+
+                    <!-- Βάλε εδώ την ιστορική έρευνα -->
+
+                </article>
+
+
+                <!-- FOURTH POST: SOURCES -->
+
+                <article class="post is-hidden" id="piges">
+
+                    <h1 style="font-family:chrisoma;">
+                        Πηγές Αρχειακού Υλικού - Ευχαριστίες
+                    </h1>
 
                     <br>
 
-                    <table style="width:100%;">
+                    <h2 style="font-family:chrisoma;">
 
-                        <tr>
-                            <th>Υπεύθυνες Καθηγήτριες</th>
-                        </tr>
+                        Ευχαριστούμε θερμά τόσο τους δημόσιους φορείς που μας έδωσαν πρόσβαση στα τεκμήρια που διαχειρίζονται, όσο και τους ανθρώπους που, είτε λόγω της επαγγελματικής τους ιδιότητας, είτε από προσωπικό ενδιαφέρον συνέβαλαν στην συγκέντρωση του πολύτιμου
 
-                        <tr>
-                            <td>Στέλα Λεπίδα, ΠΕ02 Φιλόλογος</td>
-                        </tr>
+                        <a href="fotografiko-yliko.html">υλικού</a>
 
-                        <tr>
-                            <td>Αργυρώ Γουμενάκη, ΠΕ02 Φιλόλογος</td>
-                        </tr>
+                        που έφτασε στα χέρια μας.
 
-                        <tr>
-                            <td>Μαρία Φλουρή, ΠΕ02 Φιλόλογος, Δ/ντρια 3ου ΓΕ.Λ. Χανίων</td>
-                        </tr>
+                    </h2>
 
-                    </table>
+                    <div class="arxidiv">
 
-                </div>
+                        <table>
 
-            </article>
+                            <tr>
+                                <th colspan="2">Ευχαριστούμε για την συνεισφορά τους</th>
+                            </tr>
+
+                            <tr>
+                                <td>Χρήστος Φραδέλλος, Θεολόγος</td>
+                                <td>
+                                    <a href="https://www.politeianet.gr/el/products/9786185058401-p-xrhstos-fradellos-CAPTAINBOOK-GR-islamikes-adelfothtes-sthn-tourkokratoumenh-krhth">
+                                        "Ισλαμικές αδελφότητες στην τουρκοκρατούμενη Κρήτη"
+                                    </a>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>Στέλλα Αλιγιζάκη, Ιστορικός</td>
+                                <td></td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    Μαρίνος Σαρηγιάννης, Ιστορικός, Δ/ντής Ι.Μ.Σ.
+                                    <a href="https://ims.forth.gr/el/profile/view?id=37">
+                                        <img src="visit.jpg" alt="Επίσκεψη">
+                                    </a>
+                                </td>
+                                <td>
+                                    <a href="synenteyxeis.html#marinos-sarigiannis">
+                                        [Συνέντευξη]
+                                    </a>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    Ιωάννης Σπυρόπουλος, Ιστορικός, Ερευνητής Ι.Μ.Σ.
+                                    <a href="https://ims.forth.gr/el/profile/view?id=38">
+                                        <img src="visit.jpg" alt="Επίσκεψη">
+                                    </a>
+                                </td>
+                                <td></td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    Ross Daly, Μουσικός
+                                    <a href="https://labyrinthmusic.gr/">
+                                        <img src="visit.jpg" alt="Επίσκεψη">
+                                    </a>
+                                </td>
+                                <td>
+                                    <a href="synenteyxeis.html#ross-daly">
+                                        [Συνέντευξη]
+                                    </a>, Μουσική Επένδυση
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    Κωνσταντίνος Φουρναράκης, Ιστορικός, Προϊστάμενος Ιστορικού Αρχείου Κρήτης
+                                </td>
+                                <td>
+                                    <a href="synenteyxeis.html#konstantinos-fournarakis">
+                                        [Συνέντευξη]
+                                    </a>
+                                </td>
+                            </tr>
+
+                        </table>
+
+                        <br>
+
+                        <table style="width:100%;">
+
+                            <tr>
+                                <th>Πηγές Υλικού</th>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    Ιστορικό Αρχείο Κρήτης
+                                    <a href="https://crete-archives.blogspot.com/"
+                                       class="visit-link"
+                                       aria-label="Επίσκεψη">
+                                    </a>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    Δημοτική Βιβλιοθήκη Χανίων
+                                    <a href="https://repository.librarychania.gr/fotografies/"
+                                       class="visit-link"
+                                       aria-label="Επίσκεψη">
+                                    </a>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    Αρχειομνήμων
+                                    <a href="http://arxeiomnimon.gak.gr/search/index.html"
+                                       class="visit-link"
+                                       aria-label="Επίσκεψη">
+                                    </a>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    Wikimedia Commons
+                                    <a href="https://commons.wikimedia.org/wiki/Main_Page"
+                                       class="visit-link"
+                                       aria-label="Επίσκεψη">
+                                    </a>
+                                </td>
+                            </tr>
+
+                        </table>
+
+                        <br>
+
+                        <table style="width:100%;">
+
+                            <tr>
+                                <th>Υπεύθυνες Καθηγήτριες</th>
+                            </tr>
+
+                            <tr>
+                                <td>Στέλα Λεπίδα, ΠΕ02 Φιλόλογος</td>
+                            </tr>
+
+                            <tr>
+                                <td>Αργυρώ Γουμενάκη, ΠΕ02 Φιλόλογος</td>
+                            </tr>
+
+                            <tr>
+                                <td>Μαρία Φλουρή, ΠΕ02 Φιλόλογος, Δ/ντρια 3ου ΓΕ.Λ. Χανίων</td>
+                            </tr>
+
+                        </table>
+
+                    </div>
+
+                </article>
 
 
-            <!-- FIFTH POST: INTERVIEWS -->
+                <!-- FIFTH POST: INTERVIEWS -->
 
-            <article class="post is-hidden" id="synentefxeis">
+                <article class="post is-hidden" id="synentefxeis">
 
-                <h2>Συνεντεύξεις</h2>
+                    <h2>Συνεντεύξεις</h2>
 
-                <!-- Βάλε εδώ τις συνεντεύξεις -->
+                    <!-- Βάλε εδώ τις συνεντεύξεις -->
 
-            </article>
+                </article>
 
 
-            <!-- SIXTH POST: PHOTOGRAPHS -->
+                <!-- SIXTH POST: PHOTOGRAPHS -->
 
-            <article class="post is-hidden" id="fotografiko-yliko">
+                <article class="post is-hidden" id="fotografiko-yliko">
 
-                <h2>Φωτογραφικό υλικό</h2>
+                    <h2>Φωτογραφικό υλικό</h2>
 
-                <!-- Βάλε εδώ το φωτογραφικό υλικό -->
+                    <!-- Βάλε εδώ το φωτογραφικό υλικό -->
 
-            </article>
+                </article>
 
+
+            </section>
 
         </main>
 

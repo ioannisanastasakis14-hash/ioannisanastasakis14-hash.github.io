@@ -325,6 +325,24 @@ table th {
             font-family: chrisoma;
         }
 
+        .archive-container {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+  overflow: hidden;
+}
+
+.archive-frame {
+  display: block;
+  width: 100%;
+  height: 1000px;
+  border: none;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+
         /* RESPONSIVE DESIGN */
 
         @media (max-width: 1200px) {
@@ -716,11 +734,88 @@ table th {
 
                 </article>
 
-                <article class="post is-hidden" id="psifiako-apothetirio">
+               <article class="post is-hidden" id="psifiako-apothetirio">
 
-                    <h2>Ιστορική έρευνα</h2><hr><br>
-                    dfgbhn./
-                    <!-- Βάλε εδώ την ιστορική έρευνα -->
+    <h2>Ψηφιακό Αποθετήριο</h2><hr><br>
+    
+
+                                                                             <div class="container">
+
+    <link rel="stylesheet" href="styles.css">
+
+    <section class="panel">
+
+      <input
+        type="search"
+        id="search"
+        class="search"
+        placeholder="Αναζήτηση με τίτλο ή λέξη-κλειδί..."
+      >
+
+      <div class="filters">
+
+        <select id="typeFilter">
+          <option value="">Όλα τα είδη τεκμηρίων</option>
+          <option>Carte Postale</option>
+          <option>Εφημερίδα</option>
+          <option>Χειρόγραφο</option>
+          <option>Έγγραφο</option>
+          <option>Βίντεο</option>
+          <option>Δημοσίευση</option>
+          <option>Εικόνα</option>
+        </select>
+
+        <input
+          type="text"
+          id="authorFilter"
+          placeholder="Δημιουργός / Συγγραφέας"
+        >
+
+        <select id="donorFilter">
+          <option value="">Όλοι οι παραχωρητές</option>
+          <option>Ινστιτούτο Μεσογειακών Σπουδών</option>
+          <option>Ιστορικό Αρχείο Κρήτης</option>
+          <option>Δημοτική Βιβλιοθήκη Χανίων</option>
+          <option>Χωρίς Παραχωρητή</option>
+        </select>
+
+        <input
+          type="text"
+          id="yearFilter"
+          placeholder="Έτος"
+        >
+
+        <select id="fileTypeFilter">
+          <option value="">Όλοι οι τύποι αρχείων</option>
+          <option>PDF</option>
+          <option>JPG</option>
+          <option>PNG</option>
+          <option>Χωρίς Τύπο Αρχείου</option>
+        </select>
+
+      </div>
+    </section>
+
+    <div id="resultsInfo" class="results-info"></div>
+
+    <div id="results" class="results"></div>
+
+  </div>
+
+  <div class="modal" id="previewModal">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h3 id="modalTitle">Προεπισκόπηση</h3>
+        <button id="closeModal">Κλείσιμο ✕</button>
+      </div>
+
+      <div class="modal-body" id="modalBody"></div>
+
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
 
                 </article>
 
@@ -893,15 +988,7 @@ table th {
                 </article>
 
 
-                <!-- FIFTH POST: INTERVIEWS -->
-
-                <article class="post is-hidden" id="psifiako-apothetirio">
-
-                    <h2>Συνεντεύξεις</h2>
-
-                    <!-- Βάλε εδώ τις συνεντεύξεις -->
-
-                </article>
+             
 
 
                 <!-- SIXTH POST: PHOTOGRAPHS -->

@@ -204,8 +204,8 @@ button {
 .modal-body img,
 .modal-body iframe,
 .modal-body video {
-  width: 100%;
-  height: 100%;
+  width: 90%;
+  height: 90%;
   border: 0;
   object-fit: contain;
 }

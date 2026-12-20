@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="el">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ο Τεκές των Μεβλεβήδων στα Χανιά</title>
+
+    <link rel="icon" type="image/x-icon" href="mevlevi.jpg">
+
+    <style>
+
+        /* GENERAL SETTINGS */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: auto;
+        }
+
+        @font-face {
+            font-family: chrisoma;
+            src: url("https://ioannisanastasakis14-hash.github.io/chrisoma.otf");
+        }
+
+        body {
+            font-family: chrisoma;
+            color: #333;
+            background-image: url("pattern mild.jpg");
+            background-repeat: repeat;
+        }
+
+        /* ENTIRE WEBSITE */
+
+        .site-wrapper {
+            width: 60%;
+            margin: 20px auto 0;
+            background: #eeeeee;
+            border: 1px solid #a10000;
+        }
+
+        /* NAVIGATION */
+
+        nav {
+            position: relative;
+            background: white;
+            color: #a10000;
+            padding: 2px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #a10000;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: #a10000;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        /* BLOG HEADER */
+
+        header {
+            padding: 40px 5%;
+            background-color: #f5f5f5;
+            border-bottom: 1px solid #ddd;
+            font-family: chrisoma;
+            background-image:
+                linear-gradient(rgba(0, 0, 0, 0), #a10000d3),
+                url("banner4.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        header h1 {
+            color: aliceblue;
+            font-size: 45px;
+            margin-bottom: 10px;
+            text-shadow:
+                3px 3px 0 #000,
+                -1px -1px 0 #000,
+                1px -1px 0 #000,
+                -1px 1px 0 #000,
+                1px 1px 0 #000;
+        }
+
+        /* MAIN CONTENT */
+
+        .container {
+            width: 90%;
+            margin: 30px auto;
+        }
+
+        /* ARTICLES AREA */
+
+        .articles-area {
+            min-width: 0;
+        }
+
+        .post {
+            background: white;
+            width: 100%;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 1px solid #ddd;
+        }
+
+        .post h1 {
+            font-family: chrisoma;
+        }
+
+        .post h2 {
+            color: #172D46;
+            margin-bottom: 10px;
+        }
+
+        /* CONTACT LAYOUT (SIDE BY SIDE) */
+
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            align-items: start;
+            margin-top: 20px;
+        }
+
+        /* CONTACT FORM */
+
+        .contact-form-box {
+            border: 1px solid #a10000;
+            padding: 20px;
+            background: #f9f9f9;
+        }
+
+        .contact-form-box h3 {
+            font-family: chrisoma;
+            color: #a10000;
+            font-size: 22px;
+            margin-bottom: 15px;
+            border-bottom: 1px dotted #a10000;
+            padding-bottom: 5px;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .form-group label {
+            font-family: chrisoma;
+            font-size: 18px;
+            color: #a10000;
+        }
+
+        .contact-form input[type="text"],
+        .contact-form input[type="email"],
+        .contact-form textarea {
+            width: 100%;
+            padding: 8px 10px;
+            font-family: chrisoma;
+            font-size: 18px;
+            color: #333;
+            background: #fff;
+            border: 1px solid #a10000;
+            border-radius: 0px;
+            outline: none;
+        }
+
+        .contact-form input[type="text"]:focus,
+        .contact-form input[type="email"]:focus,
+        .contact-form textarea:focus {
+            background: #ffcccc33;
+        }
+
+        .contact-form textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .contact-form button[type="submit"] {
+            margin-top: 5px;
+            padding: 10px 16px;
+            font-family: chrisoma;
+            font-size: 20px;
+            color: white;
+            background-color: #a10000;
+            border: 1px solid #a10000;
+            border-radius: 0px;
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .contact-form button[type="submit"]:hover {
+            background-color: #7a0000;
+        }
+
+        /* TABLES */
+
+        .contact-tables {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .contact-tables table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .contact-tables table,
+        .contact-tables th,
+        .contact-tables td {
+            border: 1px solid #a10000;
+        }
+
+        table tr:nth-child(odd) {
+            background-color: #cccccc6b;
+        }
+
+        table tr:nth-child(even) {
+            background-color: #ffcccc77;
+        }
+
+        table th {
+            background-color: #a10000;
+            color: white;
+            font-family: chrisoma;
+            font-size: 20px;
+            padding: 6px;
+        }
+
+        .contact-tables td {
+            font-family: chrisoma;
+            font-size: 19px;
+            padding: 6px 8px;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 1200px) {
+
+            .site-wrapper {
+                width: 100%;
+                margin-top: 0;
+            }
+
+            .logo {
+                font-size: 17px;
+            }
+
+            .menu-toggle {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+
+            .menu-toggle img {
+                width: 28px;
+                height: 28px;
+                object-fit: contain;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                text-align: center;
+                padding: 20px;
+                gap: 20px;
+                z-index: 10;
+                border: 1px solid #a10000;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            header {
+                padding: 30px 5%;
+            }
+
+            header h1 {
+                font-size: 32px;
+            }
+
+            .container {
+                width: 95%;
+            }
+
+            .post {
+                padding: 15px;
+                background-image: url("pattern mild.jpg");
+            }
+
+            .contact-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="site-wrapper">
+
+    <!-- NAVIGATION -->
+
+    <nav>
+
+        <div class="logo">
+            Ομάδα Ιστορίας 3ου ΓΕ.Λ. Χανίων
+        </div>
+
+        <button class="menu-toggle"
+            aria-label="Toggle navigation"
+            aria-expanded="false"
+            aria-controls="navLinks"
+            onclick="toggleMenu()">
+
+            <h3 style="font-size:15px; font-family:chrisoma; font-weight:100;">
+                Μενού
+            </h3>
+
+            <img src="mevlevi.jpg" alt="">
+
+        </button>
+
+        <ul class="nav-links" id="navLinks">
+
+            <li><a href="index.html">Αρχική</a></li>
+
+            <li>
+                <a href="https://3lykchan.blogspot.com">
+                    Ιστοσελίδα 3ου ΓΕ.Λ. Χανίων
+                </a>
+            </li>
+
+            <li>
+                <a>Επικοινωνία</a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+
+    <!-- BLOG HEADER -->
+
+    <header id="home">
+
+        <h1>Ο Τεκές των Μεβλεβήδων στα Χανιά</h1>
+
+    </header>
+
+
+    <!-- BLOG CONTENT -->
+
+    <div class="container">
+
+        <main>
+            <section class="articles-area">
+
+                <article class="post" id="arxiki">
+
+                    <h1>Στοιχεία Επικοινωνίας</h1>
+                    <hr>
+                    <br>
+
+                    <h2 style="font-family: chrisoma; text-align: left; text-indent: 5%;">
+                        Για οποιαδήποτε ερώτηση, απορία ή σχόλιο σχετικά με το project μας, μπορείτε να επικοινωνήσετε μαζί μας συμπληρώνοντας την παρακάτω φόρμα. Θα χαρούμε να σας απαντήσουμε!
+                    </h2>
+
+                    <div class="contact-layout">
+
+                        <!-- ΦΟΡΜΑ ΕΠΙΚΟΙΝΩΝΙΑΣ -->
+                        <div class="contact-form-box">
+                            <h3>Στείλτε μας το μήνυμα σας</h3>
+
+                            <form class="contact-form" action="https://api.web3forms.com/submit" method="POST">
+                                <input type="hidden" name="access_key" value="87c614c5-12b9-47c6-86e0-5e9fd422e450">
+
+                                <div class="form-group">
+                                    <label for="name">Ονοματεπώνυμο</label>
+                                    <input type="text" id="name" name="name">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="idiothta">Ιδιότητα (Μαθητής, Εκπαιδευτικός...)</label>
+                                    <input type="text" id="idiothta" name="idiothta">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="email">Ηλ. Ταχυδρομείο</label>
+                                    <input type="email" id="email" name="email" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="message">Μήνυμα</label>
+                                    <textarea id="message" name="message" required></textarea>
+                                </div>
+
+                                <button type="submit">Αποστολή Μηνύματος</button>
+                            </form>
+                        </div>
+
+                        <!-- ΠΙΝΑΚΕΣ ΣΤΟΙΧΕΙΩΝ -->
+                        <div class="contact-tables">
+
+                            <table>
+                                <tr>
+                                    <th colspan="2">3ο Γενικό Λύκειο Χανίων</th>
+                                </tr>
+                                <tr>
+                                    <td>Διεύθυνση</td>
+                                    <td>Απτέρων 2, Χανιά 73135</td>
+                                </tr>
+                                <tr>
+                                    <td>Τηλέφωνο Επικοινωνίας</td>
+                                    <td>2821088007</td>
+                                </tr>
+                                <tr>
+                                    <td>Πληροφορίες</td>
+                                    <td>Μαρία Φλουρή</td>
+                                </tr>
+                            </table>
+
+                            <br>
+
+                            <table>
+                                <tr>
+                                    <th colspan="2">Στέλα Λεπίδα - Υπεύθυνη Καθηγήτρια</th>
+                                </tr>
+                                <tr>
+                                    <td>Ηλ. Ταχυδρομείο</td>
+                                    <td>slepida@yahoo.gr</td>
+                                </tr>
+                                <tr>
+                                    <td>Τηλέφωνο Επικοινωνίας</td>
+                                    <td>69X XXX XXXX</td>
+                                </tr>
+                            </table>
+
+                            <br>
+
+                            <table>
+                                <tr>
+                                    <th colspan="2">Αργυρώ Γουμενάκη - Υπεύθυνη Καθηγήτρια</th>
+                                </tr>
+                                <tr>
+                                    <td>Ηλ. Ταχυδρομείο</td>
+                                    <td>agoumen@yahoo.gr</td>
+                                </tr>
+                                <tr>
+                                    <td>Τηλέφωνο Επικοινωνίας</td>
+                                    <td>69X XXX XXXX</td>
+                                </tr>
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </section>
+        </main>
+
+    </div>
+
+</div>
+
+<!-- JAVASCRIPT -->
+
+<script>
+function toggleMenu() {
+
+    const menu = document.getElementById("navLinks");
+    const button = document.querySelector(".menu-toggle");
+
+    menu.classList.toggle("active");
+
+    button.setAttribute(
+        "aria-expanded",
+        menu.classList.contains("active")
+    );
+
+}
+</script>
+
+</body>
+</html>
